@@ -20,15 +20,7 @@ body {
 }
 
 .halaman {
-	max-width: 1100px;
-	margin: 0 auto;
-}
-
-/* Empat kartu memerlukan lebar 1004px sebelum diperbesar. */
-@media (min-width: 1255px) {
-	.halaman {
-		zoom: 1.25;
-	}
+	width: 100%;
 }
 
 /* Header */
@@ -281,27 +273,25 @@ a.kartu:hover {
 
 /* Hero */
 .hero {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 40px;
+	display: grid;
+	grid-template-columns: 268px minmax(0, 1fr);
+	align-items: start;
+	gap: 48px;
 	padding: 0 32px;
-	margin-top: -70px;
+	margin-top: -54px;
 }
 .foto-besar {
-	width: 230px;
-	height: 230px;
+	width: 100%;
+	aspect-ratio: 1;
 	border-radius: 50%;
-	flex-shrink: 0;
 	border: 6px solid var(--biru);
 	box-shadow: 0 0 0 10px white;
 	object-fit: cover;
 	background: white;
 }
 .hero-info {
-	flex: 1;
-	min-width: 260px;
-	padding-bottom: 8px;
+	padding-top: calc(54px + 90px);
+	overflow-wrap: anywhere;
 }
 .hero-info h1 {
 	margin: 0 0 12px;
@@ -649,25 +639,20 @@ a.kartu:hover {
 		line-height: 44px;
 	}
 	.hero {
-		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		padding: 0 16px;
 		margin-top: -124px;
-		gap: 28px;
+		gap: 36px;
 	}
 	.foto-besar {
 		justify-self: center;
 		width: min(288px, 95%);
-		height: auto;
-		aspect-ratio: 1;
 		padding: 11px;
 		border-width: 8px;
 		box-shadow: 0 0 0 6px var(--latar);
 	}
 	.hero-info {
-		min-width: 0;
 		padding: 0;
-		overflow-wrap: anywhere;
 	}
 	.hero-info h1 {
 		margin-bottom: 18px;

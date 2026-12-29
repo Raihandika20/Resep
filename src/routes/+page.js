@@ -6,8 +6,9 @@ export function load({ fetch }) {
 			if (!res.ok) throw new Error('Gagal: ' + res.status);
 			return res.json();
 		})
-		.then((data) => {
+		.then(async (data) => {
 			if (!Array.isArray(data.recipes)) throw new Error('Data resep tidak valid');
+			await new Promise((resolve) => setTimeout(resolve, 1000));
 			return data.recipes;
 		});
 
